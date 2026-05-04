@@ -1,4 +1,5 @@
 {
+  systemConfig,
   config,
   pkgs,
   lib,
@@ -31,6 +32,6 @@
   };
 
   test.script = ''
-    test -f ${pkgs.mypkgs.qlever-ui-frontend}/formatter/index.js
+    test -f ${systemConfig.packages.qlever-ui-frontend}/formatter/index.js
   '';
 }

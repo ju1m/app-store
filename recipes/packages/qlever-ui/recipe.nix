@@ -1,4 +1,5 @@
 {
+  systemConfig,
   config,
   pkgs,
   lib,
@@ -53,7 +54,7 @@
 
   build.extraAttrs = {
     preBuild = ''
-      cp -r ${pkgs.mypkgs.qlever-ui-frontend}/. ./backend/static/wasm/
+      cp -r ${systemConfig.packages.qlever-ui-frontend}/. ./backend/static/wasm/
     '';
 
     postInstall = ''

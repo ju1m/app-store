@@ -1,4 +1,5 @@
 {
+  systemConfig,
   config,
   pkgs,
   lib,
@@ -34,7 +35,7 @@
         rdflib
         termcolor
         tqdm
-        pkgs.mypkgs.requests-sse
+        systemConfig.packages.requests-sse
       ];
     };
     importsCheck = [

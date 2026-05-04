@@ -1,5 +1,6 @@
 {
   config,
+  systemConfig,
   pkgs,
   lib,
   ...
@@ -36,7 +37,7 @@
 
   services = {
     components.qlever-ui = {
-      command = pkgs.mypkgs.qlever-ui;
+      command = systemConfig.packages.qlever-ui;
       argv = [
         "--bind=0.0.0.0:8080"
       ];
@@ -51,7 +52,7 @@
 
     components.qlever-server = {
       configData."service-data" = {
-        source = "${pkgs.mypkgs.qlever-olympics-rdf-data}/olympics.nt";
+        source = "${systemConfig.packages.qlever-olympics-rdf-data}/olympics.nt";
         path = "olympics.nt";
       };
       preStart = ''
@@ -64,7 +65,7 @@
         install -D ''$XDG_CONFIG_HOME/olympics.nt "$WORKDIR"/olympics.nt
         qlever index --overwrite-existing
       '';
-      command = pkgs.mypkgs.qlever-control;
+      command = systemConfig.packages.qlever-control;
       argv = [
         "--qleverfile"
         "/var/lib/qlever/Qleverfile"
@@ -81,14 +82,14 @@
           coreutils
 
           # UI
-          mypkgs.qlever-ui
+          systemConfig.packages.qlever-ui
           rsync
           subversion
 
           # server
           curl
-          mypkgs.qlever
-          mypkgs.qlever-control
+          systemConfig.packages.qlever
+          systemConfig.packages.qlever-control
           unzip
         ];
         extraConfig = {
@@ -101,10 +102,10 @@
 
             # only copy db on first run so we don't overwrite it
             if [ ! -d "$WORKDIR/db" ]; then
-              rsync -a --chmod=u=rwX,g=rwX,o=rX ${pkgs.mypkgs.qlever-ui}/opt/db "$WORKDIR"
+              rsync -a --chmod=u=rwX,g=rwX,o=rX ${systemConfig.packages.qlever-ui}/opt/db "$WORKDIR"
             fi
 
-            rsync -a --chmod=u=rwX,go=rX --exclude='/db/' ${pkgs.mypkgs.qlever-ui}/opt/ "$WORKDIR"
+            rsync -a --chmod=u=rwX,go=rX --exclude='/db/' ${systemConfig.packages.qlever-ui}/opt/ "$WORKDIR"
           '';
       };
 
@@ -127,7 +128,7 @@
 
           systemd.services."qlever-ui" = {
             path = with pkgs; [
-              mypkgs.qlever-ui
+              systemConfig.packages.qlever-ui
               subversion
             ];
             serviceConfig = {
@@ -150,8 +151,8 @@
           systemd.services."qlever-server" = {
             path = with pkgs; [
               curl
-              mypkgs.qlever
-              mypkgs.qlever-control
+              systemConfig.packages.qlever
+              systemConfig.packages.qlever-control
               unzip
             ];
             serviceConfig = {
