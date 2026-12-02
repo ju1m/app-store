@@ -8,6 +8,9 @@
 result
 result-*
 
+# Ignore cross-report.hs caches and generated reports
+/.cache/
+
 # Ignore automatically generated direnv output
 .direnv
 
@@ -36,3 +39,6 @@ ui/src/options.js
 __pycache__/
 *.py[codz]
 *$py.class
+
+# Generated build reports (scripts/cross-report.hs)
+/scripts/cross-report/

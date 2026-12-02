@@ -90,6 +90,9 @@ in
 
               forge = {
                 _recipeType = config._recipeType;
+                # Builder that produced this derivation; `identity` packages are
+                # re-exports of the corresponding Nixpkgs package.
+                builder = name;
                 broken = config.broken;
                 unfree = config.unfree;
               };
